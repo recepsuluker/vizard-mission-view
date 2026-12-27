@@ -22,7 +22,7 @@
 > **This is not an official release.** Vizard is made by the Autonomous Vehicle Systems (AVS) Lab at the University of
 > Colorado Boulder. This fork is a community project, not affiliated with or endorsed by the lab. For the official
 > program go to the [Vizard download page](https://avslab.github.io/basilisk/Vizard/VizardDownload.html), and please
-> report problems with Mission View [here](https://github.com/recepsuluker/vizard-mission-view/issues), not to the lab.
+> report problems with Mission View to [basilisk-mcp](https://github.com/recepsuluker/basilisk-mcp/issues), not to the lab.
 
 **Contents:** [Why](#why) · [The four views](#the-four-views) · [Controls](#controls) · [Get started](#get-started) ·
 [What your recording needs](#what-your-recording-needs) · [How it is computed](#how-it-is-computed) ·
@@ -135,10 +135,13 @@ The date and the burns come from a small text file, `events.jsonl`, next to the 
 your script says:
 
 ```python
-from basilisk_mcp.dash import apply_burn, environment
+from basilisk_mcp.dash import apply_burn, environment, run
 
 environment("2026-12-25T02:00:00Z")                  # UTC at simulation time 0
+sim.InitializeSimulation()
+run(sim, 600.0)                                      # coast to the burn
 apply_burn(sc, "Burn 1", 600.0, [160.8, 0.0, 0.0])   # prograde, radial, normal in m/s
+run(sim, 6000.0)
 ```
 
 ## How it is computed
