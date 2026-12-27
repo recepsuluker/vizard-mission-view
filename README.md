@@ -94,33 +94,45 @@ All of Vizard's own menus are still there.
 
 ## Get started
 
-There is no ready-made download yet, so you build it once. You need Windows, [Git LFS](https://git-lfs.com) and
-**Unity 6000.0.68f1** (the free Personal license is enough for personal use; check Unity's terms for yours).
+You need Windows 10 or 11 (64-bit). Nothing has to be installed.
 
-1. **Clone the repository.** The textures and models come through Git LFS and are large.
+1. **Download** [VizardMissionView-Windows64.zip](https://github.com/recepsuluker/vizard-mission-view/releases/latest/download/VizardMissionView-Windows64.zip)
+   (146 MB) from the [releases page](https://github.com/recepsuluker/vizard-mission-view/releases).
+2. **Unzip it into your home folder** (`C:\Users\<you>`), so that you get `VizardMissionView\VizardMissionView.exe`. It can
+   sit next to the official Vizard.
+3. **Start** `VizardMissionView.exe`. The program is not signed, so Windows may say *"Windows protected your PC"*. If you
+   downloaded it from this page, choose *More info → Run anyway*.
+4. **Open a recording.** Choose *Select*, pick a Vizard `.bin` file and start the visualization. Or from PowerShell:
+
+   ```powershell
+   & "$HOME\VizardMissionView\VizardMissionView.exe" -loadFile C:\path\to\recording.bin
+   ```
+
+No recording yet? Any Basilisk script that saves a Vizard file makes one, and basilisk-mcp makes one for every run.
+
+### With basilisk-mcp
+
+[basilisk-mcp](https://github.com/recepsuluker/basilisk-mcp) runs Basilisk scripts from a browser dashboard or from a
+chat with Claude. When this program is in the folder above, its **Open in Vizard** button (version 0.7.0 or newer) uses it. The picture at the top
+is the dashboard's `starter_hohmann.py` with a target altitude of 1000 km.
+
+### Build it yourself
+
+You need [Git LFS](https://git-lfs.com) and **Unity 6000.0.68f1** (the free Personal license is enough for personal use;
+check Unity's terms for yours).
+
+1. Clone the repository. The textures and models come through Git LFS and are large.
 
    ```bash
    git lfs install
    git clone https://github.com/recepsuluker/vizard-mission-view.git
    ```
 
-2. **Open the project.** In Unity Hub choose *Add → Add project from disk* and select the `VizardUnityProject` folder.
-   The first import takes a while. If Unity offers to import *TMP Essentials*, accept.
-3. **Build.** Choose *Mission View → Build the Windows program* in Unity's menu bar. The result is
-   `VizardMissionView\VizardMissionView.exe` in your home folder, next to any Vizard you already have.
-4. **Open a recording.** Start the program and select a Vizard `.bin` file, or from a terminal:
-
-   ```powershell
-   & "$HOME\VizardMissionView\VizardMissionView.exe" -loadFile C:\path\to\recording.bin
-   ```
-
-To try it without building, open `VizardStartupScene` in Unity and press Play.
-
-### With basilisk-mcp
-
-[basilisk-mcp](https://github.com/recepsuluker/basilisk-mcp) runs Basilisk scripts from a browser dashboard or from a
-chat with Claude. When this program is in the folder above, its **Open in Vizard** button uses it. The picture at the top
-is the dashboard's `starter_hohmann.py` with a target altitude of 1000 km.
+2. In Unity Hub choose *Add → Add project from disk* and select the `VizardUnityProject` folder. The first import takes a
+   while. If Unity offers to import *TMP Essentials*, accept.
+3. Choose *Mission View → Build the Windows program* in Unity's menu bar. The program goes to `VizardMissionView` in your
+   home folder and a zip of it to `VizardUnityProject/Logs`. To try it without building, open `VizardStartupScene` and
+   press Play.
 
 ## What your recording needs
 
@@ -157,6 +169,7 @@ run(sim, 6000.0)
 * Tested on Windows with recorded files. macOS, Linux and live streaming have not been tested.
 * Clouds and city lights are decoration, not the weather or the lights of the simulated date. The pictures on this page
   were taken with an earlier cloud picture, so yours will look slightly different.
+* Unity's usage statistics, which Vizard's project has switched on, are switched off in this program.
 * The Earth has the new look; other planets look as they do in Vizard.
 * Mission View is for looking at results. Check numbers that matter against your simulation.
 
