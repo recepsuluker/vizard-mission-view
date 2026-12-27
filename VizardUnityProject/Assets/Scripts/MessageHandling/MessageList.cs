@@ -222,6 +222,7 @@ public static class MessageList
     public static bool FirstMessageBuffersReadFromFile(string filename, long testBufferSize = 0)
     {
         filepath = filename;
+        MissionView.EarthRotation.Open(filename);
         if (!InBufferLoad)
         {
             ResetMessageListVariables();
@@ -247,6 +248,7 @@ public static class MessageList
                         }
 
                         VizMessage message = VizMessage.Parser.ParseDelimitedFrom(msgFile);
+                        MissionView.EarthRotation.Apply(message);
                         messageReadAttempt++;
                         
                         if (timestepsTotal<2) //Need at least two good messages to display file, after those have been found, stop checking message length (expensive)
@@ -367,6 +369,7 @@ public static class MessageList
                     try
                     {
                         VizMessage testMessage = VizMessage.Parser.ParseDelimitedFrom(msgFile);
+                        MissionView.EarthRotation.Apply(testMessage);
 
                         if (messageIndexAtCurrentFilePosition >= desiredIndex)
                         {

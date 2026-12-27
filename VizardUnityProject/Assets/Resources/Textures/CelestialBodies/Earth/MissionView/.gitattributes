@@ -1,0 +1,6 @@
+# GitHub does not accept new Git LFS files in a public fork, so the files here are stored in plain Git
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text
+*.gif -filter -diff -merge -text
+*.mp4 -filter -diff -merge -text
+*.ttf -filter -diff -merge -text

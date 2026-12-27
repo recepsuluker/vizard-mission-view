@@ -65,7 +65,25 @@ public class VizardFileBrowser : MonoBehaviour
             currentDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         }
 
+        selectedFileText.parseCtrlCharacters = false;
+        ShowAsPath(directoryDropdown.captionText);
+        ShowAsPath(directoryDropdown.itemText);
         RefreshView();
+    }
+
+    /// <summary>
+    /// Text elements read "\r" and "\v" in Windows paths as line breaks, and break long paths into two lines
+    /// </summary>
+    private static void ShowAsPath(TMP_Text text)
+    {
+        text.parseCtrlCharacters = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        if (!text.enableAutoSizing)
+        {
+            text.fontSizeMax = text.fontSize;
+            text.fontSizeMin = text.fontSize * 0.6f;
+            text.enableAutoSizing = true;
+        }
     }
 
     private void RefreshView()
@@ -89,6 +107,7 @@ public class VizardFileBrowser : MonoBehaviour
         foreach (string directory in allDirectories)
         {
             GameObject fileButton = Instantiate (Resources.Load ("Prefabs/VizardFileBrowser/FileInventoryButton") as GameObject, fileButtonInventory, false);
+            ShowAsPath(fileButton.GetComponentInChildren<TextMeshProUGUI>());
             fileButton.GetComponentInChildren<TextMeshProUGUI>().text = directory;
             fileButton.GetComponent<VizardFileBrowserButton>().SetButtonType("dir", this);
         }

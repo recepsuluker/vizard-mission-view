@@ -121,6 +121,11 @@ public class MainCameraMovementController : MonoBehaviour
     /// </summary>
     protected void DragToPanAboutTarget(float inputXaxis, float inputYaxis)
     {
+        if (MissionView.CameraFrame.Look(inputXaxis, inputYaxis))
+        {
+            return;
+        }
+
         float deltaYaw = inputXaxis* MainCameraUtilities.UserInputRotateSpeed;
         float deltaPitch = -inputYaxis * MainCameraUtilities.UserInputRotateSpeed;
         if ((deltaYaw != 0) || (deltaPitch != 0))

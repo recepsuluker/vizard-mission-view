@@ -1,3 +1,193 @@
+<h1 align="center">Vizard with Mission View</h1>
+
+<p align="center">
+  <b>An unofficial fork of <a href="https://github.com/AVSLab/vizard">AVS Lab's Vizard</a></b> that adds orbit charts, a ground
+  track, station passes, eclipses, delta-v and attitude plots to the 3-D view of
+  <a href="https://github.com/AVSLab/basilisk">Basilisk</a> simulations.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-ISC-blue.svg" alt="License: ISC"></a>
+  <img src="https://img.shields.io/badge/Unity-6000.0.68f1-lightgrey" alt="Unity 6000.0.68f1">
+  <img src="https://img.shields.io/badge/tested%20on-Windows-lightgrey" alt="Tested on Windows">
+  <a href="https://github.com/recepsuluker/basilisk-mcp"><img src="https://img.shields.io/badge/works%20with-basilisk--mcp-5598e7" alt="Works with basilisk-mcp"></a>
+</p>
+
+<p align="center">
+  <a href="Documents/MissionView/mission-view.mp4"><img src="Documents/MissionView/mission-view.gif" width="100%" alt="Mission View playing a Hohmann transfer: orbit, ground track, night side and spacecraft"></a>
+</p>
+<p align="center"><sub>A Hohmann transfer from 400 to 1000 km, simulated with Basilisk.
+<a href="Documents/MissionView/mission-view.mp4">Watch the full video</a> (1 min, 8 MB), recorded with the program's own video button.</sub></p>
+
+> **This is not an official release.** Vizard is made by the Autonomous Vehicle Systems (AVS) Lab at the University of
+> Colorado Boulder. This fork is a community project, not affiliated with or endorsed by the lab. For the official
+> program go to the [Vizard download page](https://avslab.github.io/basilisk/Vizard/VizardDownload.html), and please
+> report problems with Mission View [here](https://github.com/recepsuluker/vizard-mission-view/issues), not to the lab.
+
+**Contents:** [Why](#why) · [The four views](#the-four-views) · [Controls](#controls) · [Get started](#get-started) ·
+[What your recording needs](#what-your-recording-needs) · [How it is computed](#how-it-is-computed) ·
+[Limits](#limits) · [The code](#the-code) · [Credits](#credits-and-licenses) · [Original README](#the-original-vizard-readme)
+
+## Why
+
+Vizard shows *what* a spacecraft does. To see *why*, you usually go back to Python and plot altitude, look up the burn
+times, or compute when a station sees the satellite. Mission View puts those answers around the 3-D scene and keeps them
+on the same clock: click a burn on the timeline, and the scene, the charts and the map all jump to it.
+
+It reads the `.bin` files that Basilisk's `vizInterface` already writes. No change to the simulation is needed.
+
+## The four views
+
+### Orbit
+
+<img src="Documents/MissionView/orbit.jpg" width="100%" alt="Orbit view: the Earth with orbit line, orbital state, altitude and speed charts, burns and the event timeline">
+
+| Where | What it shows |
+|---|---|
+| Left | the bodies, the ground stations with their number of passes, and switches for every line in the scene |
+| Center | the Earth with day and night side, city lights and atmosphere; orbit, flown path, ground track, burns and velocity |
+| Right | altitude, speed, latitude and longitude, orbital elements, altitude and speed over the run, delta-v per burn |
+| Bottom | a timeline with one lane each for burns, eclipses and station passes |
+
+<table>
+  <tr>
+    <td width="50%"><img src="Documents/MissionView/night.jpg" alt="The spacecraft over the night side with city lights"></td>
+    <td width="50%"><img src="Documents/MissionView/spacecraft.jpg" alt="Close view of the spacecraft over East Africa"></td>
+  </tr>
+  <tr>
+    <td><b>Eclipse.</b> The Sun's direction follows the date of the run, so the night side is where it should be.</td>
+    <td><b>Close view.</b> A detailed satellite replaces the block model. It is only a picture; its parts say nothing about your spacecraft.</td>
+  </tr>
+</table>
+
+### Ground
+
+<img src="Documents/MissionView/ground.jpg" width="100%" alt="Ground view: world map with ground track, station circles, and a table of passes and eclipses">
+
+The ground track on a flat map, with the area each station can see. The table lists every pass and eclipse with start,
+end, duration and highest elevation. Set the lowest useful elevation with **−** and **+**, click a row to jump there, or
+save the table with **Export CSV**.
+
+### Attitude
+
+Attitude parameters and body rate over the run, plus the angle of each body axis to nadir and to the Sun. This answers
+questions such as *"was the camera pointing down during the pass?"*
+
+### Delta-V
+
+<img src="Documents/MissionView/delta-v.jpg" width="100%" alt="Delta-V view: table of two burns with components and propellant">
+
+Every burn with its time, size, prograde, radial and normal parts and propellant, and the totals of the run.
+
+## Controls
+
+| To do this | Use |
+|---|---|
+| Watch from a frame that stands still, turns with the Earth, or moves with the spacecraft | **Inertial · Earth-fixed · Hill**, top left of the scene |
+| Look at the planet, at the spacecraft, or around from where you are | **Earth · Spacecraft · Free**, top right of the scene |
+| Jump to the previous or next event | the arrows next to play |
+| Jump to any moment | click the timeline, a chart or a table row |
+| Show only the scene, for a talk or a picture | **Presentation**; *Esc* ends it |
+| Save a picture or a video | **Save image** and **Record video**; files go to the `Vizard` folder in your pictures and videos |
+
+All of Vizard's own menus are still there.
+
+## Get started
+
+There is no ready-made download yet, so you build it once. You need Windows, [Git LFS](https://git-lfs.com) and
+**Unity 6000.0.68f1** (the free Personal license is enough for personal use; check Unity's terms for yours).
+
+1. **Clone the repository.** The textures and models come through Git LFS and are large.
+
+   ```bash
+   git lfs install
+   git clone https://github.com/recepsuluker/vizard-mission-view.git
+   ```
+
+2. **Open the project.** In Unity Hub choose *Add → Add project from disk* and select the `VizardUnityProject` folder.
+   The first import takes a while. If Unity offers to import *TMP Essentials*, accept.
+3. **Build.** Choose *Mission View → Build the Windows program* in Unity's menu bar. The result is
+   `VizardMissionView\VizardMissionView.exe` in your home folder, next to any Vizard you already have.
+4. **Open a recording.** Start the program and select a Vizard `.bin` file, or from a terminal:
+
+   ```powershell
+   & "$HOME\VizardMissionView\VizardMissionView.exe" -loadFile C:\path\to\recording.bin
+   ```
+
+To try it without building, open `VizardStartupScene` in Unity and press Play.
+
+### With basilisk-mcp
+
+[basilisk-mcp](https://github.com/recepsuluker/basilisk-mcp) runs Basilisk scripts from a browser dashboard or from a
+chat with Claude. When this program is in the folder above, its **Open in Vizard** button uses it. The picture at the top
+is the dashboard's `starter_hohmann.py` with a target altitude of 1000 km.
+
+## What your recording needs
+
+| You see | The recording needs |
+|---|---|
+| Orbit, charts, orbital elements, attitude, map | nothing special: any Vizard file with a spacecraft and a planet |
+| Longitude, passes and eclipses for the real date | the Earth's rotation and the Sun from SPICE, **or** the date of the run |
+| Your own ground stations | `vizInterface` locations; otherwise five cities serve as examples |
+| Burns and delta-v | burns reported by the script |
+
+The date and the burns come from a small text file, `events.jsonl`, next to the recording. basilisk-mcp writes it when
+your script says:
+
+```python
+from basilisk_mcp.dash import apply_burn, environment
+
+environment("2026-12-25T02:00:00Z")                  # UTC at simulation time 0
+apply_burn(sc, "Burn 1", 600.0, [160.8, 0.0, 0.0])   # prograde, radial, normal in m/s
+```
+
+## How it is computed
+
+* **Orbital elements** come from the recorded position and velocity and the planet's gravitational parameter (two-body).
+* **Earth's rotation**, if the recording has none, is Greenwich mean sidereal time for the given date. Precession is left
+  out, which moves longitudes by about 0.3° in 2026.
+* **Passes** use station positions on the WGS 84 ellipsoid and the elevation limit you set.
+* **Sun**, if the recording has none, is an analytic position for the date.
+
+## Limits
+
+* Tested on Windows with recorded files. macOS, Linux and live streaming have not been tested.
+* Clouds and city lights are decoration, not the weather or the lights of the simulated date. The pictures on this page
+  were taken with an earlier cloud picture, so yours will look slightly different.
+* The Earth has the new look; other planets look as they do in Vizard.
+* Mission View is for looking at results. Check numbers that matter against your simulation.
+
+## The code
+
+Everything new is in its own folders. Vizard's scenes and prefabs are unchanged, and six of its scripts have small edits
+(55 lines in total).
+
+| Folder in `VizardUnityProject/Assets` | Content |
+|---|---|
+| `Scripts/MissionView` | the panels, charts, maps, calculations, cameras and the picture and video recorder |
+| `Scripts/MissionView/Editor` | the build menu |
+| `Resources/Shaders/MissionView` | Earth, atmosphere, Sun, spacecraft and map |
+| `Resources/Textures/CelestialBodies/Earth/MissionView` | water, city lights and clouds, with their sources |
+| `Resources/Fonts/MissionView` | the two fonts and their licenses |
+
+Start reading at `MissionViewController.cs`: it is added when the main scene loads and builds the rest.
+
+## Credits and licenses
+
+* **Vizard** © Autonomous Vehicle Systems Lab, University of Colorado Boulder, [ISC license](LICENSE). Everything that
+  makes this fork useful stands on their work.
+* **Mission View** © 2026 Recep Suluker, ISC license.
+* **Fonts:** Space Grotesk and JetBrains Mono, SIL Open Font License.
+* **Map data:** Natural Earth (public domain). **City lights:** NASA Earth Observatory. Details are in
+  [SOURCES.txt](VizardUnityProject/Assets/Resources/Textures/CelestialBodies/Earth/MissionView/SOURCES.txt).
+
+If you publish results made with Basilisk or Vizard, please cite them as the
+[Basilisk documentation](https://avslab.github.io/basilisk/) describes.
+
+---
+
+# The original Vizard README
+
 Vizard Overview:
 ===================================
 Vizard is the companion visualization application for the Basilisk spacecraft simulation framework. The purpose of Vizard is to provide an intuitive way to view the results of a simulation scenario. Vizard creates only the objects (spacecraft and celestial bodies), actuators, and instruments included in the scenario while providing some visual tools (orbit lines, pointing vectors, keep out/in cones, etc) to allow the user to evaluate the current results displayed. 

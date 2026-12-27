@@ -89,6 +89,14 @@ public class MainCameraViewManager : MonoBehaviour
             CalculateTargetHillFrame();
         }
 
+        // or in the frame that the Mission View asks for
+        HillFrame = MissionView.CameraFrame.Matrix(HillFrame);
+        if (MissionView.CameraFrame.TakeChange())
+        {
+            SetOffset();
+            SetUp();
+        }
+
         //Check for transition to solar system (helio) view scale
         if (triggerZoomTransitionToHelioView)
         {
@@ -472,6 +480,7 @@ public class MainCameraViewManager : MonoBehaviour
         //Do not allow the main camera to take user movement input until the view transition is complete
         mainCameraMovementController.waitUntilCamTransitionComplete = true;
         startupComplete = true; //True if all the startup targeting has been completed
+        MissionView.CameraFrame.TargetChanged(); //Keep the new offset in the frame of the new target
     }
 
     /// <summary>
@@ -484,6 +493,7 @@ public class MainCameraViewManager : MonoBehaviour
             .GetMeshOffsetForMainCamera();
 
         // Set the main camera offset in the Hill Frame
+        CalculateTargetHillFrame();
         SetOffsetInHillFrameBSK(new[]
         {
             -9.899495f * meshSize * CelestialBodyStateUtilities.SpacecraftLocalViewScale,
@@ -540,7 +550,7 @@ public class MainCameraViewManager : MonoBehaviour
         }
 
         //Calculate the desired offset in the current hill frame if camera target is a spacecraft or effector
-        if (MainCameraUtilities.CameraTargetIsSpacecraftOrEffector)
+        if (MainCameraUtilities.CameraTargetIsSpacecraftOrEffector || MissionView.CameraFrame.Follows)
         {
             //Rotate offset from Unity frame into the BSK frame
             double[] offsetBSK =
@@ -558,7 +568,7 @@ public class MainCameraViewManager : MonoBehaviour
     /// <returns></returns>
     private void UpdateInertialUnityOffset()
     {
-        if ((MainCameraUtilities.CameraTargetIsSpacecraftOrEffector) && (!SpacecraftStateUtilities.SpacecraftMsgOnly))
+        if (MissionView.CameraFrame.Follows)
         {
             //Calculate inertial offset in BSK frame using the saved hill frame offset
             double[] hillFrameTranspose = OrbitVectorMath.TransposeMatrix(HillFrame);
@@ -575,7 +585,7 @@ public class MainCameraViewManager : MonoBehaviour
     public void SetUp()
     {
         cameraUp = cameraRigTransform.up;
-        if (MainCameraUtilities.CameraTargetIsSpacecraftOrEffector && (!SpacecraftStateUtilities.SpacecraftMsgOnly))
+        if (MissionView.CameraFrame.Follows)
         {
             //Calculate inertial offset in BSK frame using the saved hill frame offset
             double[] upVectorBSK =
@@ -591,7 +601,7 @@ public class MainCameraViewManager : MonoBehaviour
     private void GetUp()
     {
         // If the camera target is a spacecraft or effector and camera rig is following in the Hill Frame
-        if ((MainCameraUtilities.CameraTargetIsSpacecraftOrEffector) && (!SpacecraftStateUtilities.SpacecraftMsgOnly))
+        if (MissionView.CameraFrame.Follows)
         {
             double[] hillFrameTranspose = OrbitVectorMath.TransposeMatrix(HillFrame);
             //Update the up direction in the BSK coordinate frame for the latest hill frame

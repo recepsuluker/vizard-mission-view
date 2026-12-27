@@ -1,0 +1,8 @@
+earth_layers.png packs three maps: red = water, green = city lights, blue = clouds.
+
+Water:       drawn from Natural Earth 1:10m land (public domain, naturalearthdata.com), through the npm package
+             world-atlas. Bright Antarctic ice comes from the day map in the folder above.
+City lights: the warm lights of NASA's Earth at Night (Black Marble) picture, as shipped with the npm package
+             three-globe. Credit: NASA Earth Observatory.
+Clouds:      computed for this project from noise and a few spiral storms. They are a picture, not the weather of the
+             simulated date.

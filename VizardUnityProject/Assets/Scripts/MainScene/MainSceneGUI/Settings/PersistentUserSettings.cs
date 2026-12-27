@@ -66,8 +66,15 @@ public static class PersistentUserSettings
         //Sprites
         DefaultSpacecraftSprite = "Circle 255 255 255 255"
     };
+    private static bool settingsRead; // Nothing is worth saving before the saved settings have been read
+
     public static void WritePersistentSettings()
     {
+        if (!settingsRead)
+        {
+            return;
+        }
+
         if (!Directory.Exists(Path.GetDirectoryName(persistentSettingsPath)))
         {
             Directory.CreateDirectory(Path.GetDirectoryName(persistentSettingsPath));
@@ -83,6 +90,7 @@ public static class PersistentUserSettings
 
     public static void ReadPersistentSettings()
     {
+        persistentSettingsFromLastSave = null;
         if (File.Exists(persistentSettingsPath))
         {
             using (FileStream msgFile =
@@ -92,12 +100,16 @@ public static class PersistentUserSettings
                 persistentSettingsFromLastSave = message.Settings;
             }
         }
-        else
+
+        // The settings panel only accepts a main light intensity above zero. A file without one was saved empty:
+        // using its zeros would turn off all lights and hide every planet and spacecraft.
+        if (persistentSettingsFromLastSave == null || persistentSettingsFromLastSave.SunIntensity <= 0)
         {
             persistentSettingsFromLastSave = defaultSettings.Clone();
         }
 
         currentSessionUserAppliedSettings = persistentSettingsFromLastSave.Clone();
+        settingsRead = true;
     }
 
     public static void RestoreVizDefaultSettings()

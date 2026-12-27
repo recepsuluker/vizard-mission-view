@@ -1322,7 +1322,7 @@ public class SpacecraftController : MonoBehaviour {
     private void CheckForEclipsed()
     {
         int eclipseLayerMask = (1 << 9); 
-        Vector3 direction = new Vector3(1,0,0); //This is toward the direction the no-sun direction light is coming from.
+        Vector3 direction = MissionView.SunLight.Direction; //This is toward the direction the no-sun direction light is coming from.
         Vector3 origin = transform.position;
         if (CelestialBodyStateUtilities.SunMsgAvailable)
         {
